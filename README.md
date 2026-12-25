@@ -68,7 +68,7 @@ About **₹2,700** for one sensor, before delivery. Prices were seen on Indian s
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 15 |
 | Resistor 1 kΩ | 2 (est.) |
 | About 215 g of ASA filament | 220 (est.) |
-| Stainless screws: M2.5 × 10 mm (about 15), four of them countersunk; M4 with nuts for the contact; 5 mm screws or two steel bands for the bracket | 130 (est.) |
+| Stainless screws: M2.5 × 10 mm, 4 countersunk (bracket) and 4 pan head (hood); M2.5 × 14 mm pan head (3, for the tray); M2.5 × 12 mm countersunk with nuts (4, for the sunshade); M4 with nuts for the contact; 5 mm screws or two steel bands for the bracket | 130 (est.) |
 | Two-wire outdoor cable, cable ties, neutral-cure silicone, foam tape, thin wire, heat-shrink tube | 120 (est.) |
 
 For a first test on the table, an MC-38 door contact for [₹32](https://robocraze.com/products/mc-38-wired-magnetic-house-security-alarm-sensor-for-door-and-windows) works too.
@@ -133,16 +133,16 @@ The light on the XIAO blinks green once when the radio works, and red five times
 
 ## Putting it together
 
-First load the firmware and try everything on the table.
+First load the firmware and try everything on the table. **Finish all the soldering before the battery goes into the case.** If you have to change the plug on the battery, cut and join one wire at a time, so that the two never touch.
 
 ![Inside of the case: the tray with the radio, over the battery, on the post bracket](docs/images/inside.png)
 
 1. Bring the contact's cable up through the bracket and the case base, before you solder it. If the contact's own cable is short, or its metal sleeve is thicker than the 6 mm hole, join a two-wire outdoor cable to it. Solder the joint and seal it with heat-shrink tube and silicone. Keep the whole cable under 2 m.
 2. Screw the base to the bracket from below, with four countersunk M2.5 × 10 mm screws. On the post bracket, a long side of the case faces the post.
-3. Tape the battery to the base with the heat switch touching it, then screw the tray over them.
-4. Strap both boards to the tray and finish the wiring. Put a cable tie round the contact's cable inside the case, so that it cannot be pulled out.
+3. Lead the contact's cable up through the tray's opening, strap both boards to the tray, and finish all the wiring with the battery out of the case and unplugged. Put a cable tie round the contact's cable, so that it cannot be pulled out.
+4. Tape the battery to the base with the heat switch touching it, then screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
 5. Stick the antenna flat inside the hood, on the long wall that will be **away from the post**.
-6. Screw the sunshade to the hood through the spacers, and lead the panel's wires down through the sleeve. Bond in the panel, and seal its edge, the sleeve and the screws with silicone.
+6. Screw the sunshade to the hood through the spacers, with four countersunk M2.5 × 12 mm screws and nuts, and lead the panel's wires down through the sleeve. Bond in the panel, and seal its edge, the sleeve and the screws with silicone.
 7. Plug in the battery and close the hood with four M2.5 × 10 mm screws. Seal the cable's hole from below.
 
 ## Fitting it to the gate
