@@ -37,9 +37,9 @@ flowchart LR
 
 Steel disturbs both the radio and the magnet, so two printed parts keep them away from it.
 
-**The radio.** An antenna right in front of metal loses much of its range. The post bracket holds the case off the post, so that the antenna, inside the case's far wall, is about 80 mm from the steel. That is close to a quarter of the radio's wavelength (346 mm at 865.4 MHz), where a metal plate behind an antenna does the least harm. This is a rule of thumb, and we have not measured it.
+**The radio.** An antenna right in front of metal loses much of its range. The post bracket holds the case off the post, so that the antenna, inside the case's far wall, is about 85 mm from the steel. That is close to a quarter of the radio's wavelength (346 mm at 865.4 MHz), where a metal plate behind an antenna does the least harm. This is a rule of thumb, and we have not measured it.
 
-![Section through the case and bracket: the antenna in the wall away from the post, about 80 mm from the steel, and the cable in a loop](docs/images/metal_post.png)
+![Section through the case and bracket: the antenna in the wall away from the post, about 85 mm from the steel, and the cable in a loop](docs/images/metal_post.png)
 
 - Turn the case's far side toward the receiver if you can. The post shades the radio behind it.
 - Fit it near the top of the post. Do not put it in a hollow post, behind sheet metal, or on the moving gate.
@@ -54,7 +54,7 @@ Aluminium, wood and masonry do not disturb the magnet. The pads are still handy 
 
 ## Parts and cost
 
-About **₹2,700** for one sensor, before delivery. Prices were seen on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,760** for one sensor, before delivery. Prices were seen on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -67,8 +67,8 @@ About **₹2,700** for one sensor, before delivery. Prices were seen on Indian s
 | 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 3 |
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 15 |
 | Resistor 1 kΩ | 2 (est.) |
-| About 215 g of ASA filament | 220 (est.) |
-| Stainless screws: M2.5 × 10 mm, 4 countersunk (bracket) and 4 pan head (hood); M2.5 × 14 mm pan head (3, for the tray); M2.5 × 12 mm countersunk with nuts (4, for the sunshade); M4 with nuts for the contact; 5 mm screws or two steel bands for the bracket | 130 (est.) |
+| About 275 g of ASA filament | 280 (est.) |
+| Stainless screws: M2.5 × 10 mm pan head (4, for the hood); M2.5 × 14 mm, 4 countersunk (bracket) and 3 pan head (tray); M2.5 × 12 mm countersunk with nuts (4, for the sunshade); M4 with nuts for the contact; 5 mm screws or two steel bands for the bracket | 130 (est.) |
 | Two-wire outdoor cable, cable ties, neutral-cure silicone, foam tape, thin wire, heat-shrink tube | 120 (est.) |
 
 For a first test on the table, an MC-38 door contact for [₹32](https://robocraze.com/products/mc-38-wired-magnetic-house-security-alarm-sensor-for-door-and-windows) works too.
@@ -138,12 +138,12 @@ First load the firmware and try everything on the table. **Finish all the solder
 ![Inside of the case: the tray with the radio, over the battery, on the post bracket](docs/images/inside.png)
 
 1. Bring the contact's cable up through the bracket and the case base, before you solder it. If the contact's own cable is short, or its metal sleeve is thicker than the 6 mm hole, join a two-wire outdoor cable to it. Solder the joint and seal it with heat-shrink tube and silicone. Keep the whole cable under 2 m.
-2. Screw the base to the bracket from below, with four countersunk M2.5 × 10 mm screws. On the post bracket, a long side of the case faces the post.
+2. Screw the base to the bracket from below, with four countersunk M2.5 × 14 mm screws. On the post bracket, a long side of the case faces the post.
 3. Lead the contact's cable up through the tray's opening, strap both boards to the tray, and finish all the wiring with the battery out of the case and unplugged. Put a cable tie round the contact's cable, so that it cannot be pulled out.
 4. Tape the battery to the base with the heat switch touching it, then screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
 5. Stick the antenna flat inside the hood, on the long wall that will be **away from the post**.
 6. Screw the sunshade to the hood through the spacers, with four countersunk M2.5 × 12 mm screws and nuts, and lead the panel's wires down through the sleeve. Bond in the panel, and seal its edge, the sleeve and the screws with silicone.
-7. Plug in the battery and close the hood with four M2.5 × 10 mm screws. Seal the cable's hole from below.
+7. **Check the battery's plus and minus with a meter before you plug it in.** They must match the plus and minus of the XIAO's battery wires, because JST plugs are sold with either wire order, and the wrong one can destroy the board. If they are swapped, change the wires in the plug one at a time, so that the bare ends never touch. Then plug in the battery and close the hood with four M2.5 × 10 mm screws. Seal the cable's hole from below.
 
 ## Fitting it to the gate
 
@@ -222,7 +222,7 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
 - **Very short openings.** It looks twice a second, so an opening of less than half a second can be missed. A gate that shakes in the wind adds to `count`.
 - **No receiver, no message.** Messages need the receiver, its power and your internet. If the receiver was off, the sensor keeps trying, but it does not tell when each opening happened.
 - **Rain.** The case sheds rain but is not sealed against standing water or a pressure washer.
-- **Strength is only a calculation.** A computer check of the post bracket, held by four screws, with 5 kg pressing on the case on a day when the plastic is at 60 °C, gave an estimated 2 times the strength it needs. A poor print could break under that load. The bands, the screws and the flat bracket were not checked. Do not put it where it could fall on somebody.
+- **Strength is only a calculation.** A computer check of the post bracket, held by four screws, with about 10 kg pressing on the case on a day when the plastic is at 60 °C, gave an estimated 2.1 times the strength it needs. A poor print could break under that load. The flat bracket was checked separately with the same load, fixed to a flat wall, with an estimate of 2.3. The bands and the screws were not checked. Do not put it where it could fall on somebody.
 - **Lightning.** A long cable or a tall metal post near a storm can destroy the electronics.
 - **Magnets** from a gate contact are strong. Keep loose ones away from children and pacemakers.
 - **Privacy.** A gate's times say when people are at home. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them. Tell the people who live with it.

@@ -34,11 +34,11 @@ assembly "Solar gate sensor" {
   joint radio_in = fixed(radio_at, radio.foot)
 
   // The two contact halves lie in front, each on its pad, as they face each other on a shut gate
-  frame pad_a = place(origin: [0, -70 mm, -98 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame pad_b = place(origin: [0, -122 mm, -98 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame pad_a = place(origin: [0, -70 mm, -122 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_b = place(origin: [0, -122 mm, -122 mm], z: [0, 0, 1], x: [-1, 0, 0])
   joint pad_a_at = fixed(pad_a, pad[0].foot, same_way: true)
   joint pad_b_at = fixed(pad_b, pad[1].foot, same_way: true)
   // The other choice, for the flat top of a masonry pillar, stands beside
-  frame beside = place(origin: [130 mm, 0, -93 mm], z: [0, 0, 1])
+  frame beside = place(origin: [130 mm, 0, -114 mm], z: [0, 0, 1])
   joint flat_at = fixed(beside, flat_bracket.seat, same_way: true)
 }

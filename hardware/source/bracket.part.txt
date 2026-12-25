@@ -5,7 +5,7 @@ part "Wall and pipe bracket" {
   color "#c9c4b6"
   made by print(walls: 4, infill: 40)
   or made by print(walls: 4, infill: 40), material "PETG"
-  let thick = 5 mm
+  let thick = 8 mm
 
   // Plate under the base, with an ear at each end
   sketch plan on xy { outline = rect(base.length + 30 mm, base.width, corner: 8 mm) }
