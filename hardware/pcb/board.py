@@ -1,7 +1,7 @@
 """Gate sensor board for the shared solar case. x and y are the case's own (middle of the base = 0, 0)."""
 from boardkit import Board, run
 # The left end of the tray stays free for the plugs' wires and the contact's cable, which comes up there.
-# The tray's cable tie at x = -13 goes over the narrow strip on the left and holds the board
+# The board lies on foam tape, and a foam pad between the LoRa board and the hood's roof holds it down (see the README)
 b = Board("gate_sensor", "Gate sensor board",
           outline=[(-9.5, -20, 0.4), (34, -20, 4.5), (34, 20, 4.5), (-9.5, 20), (-9.5, 10), (-17, 10), (-17, -18.8), (-9.5, -18.8, 0.4)],
           notes=["Pins as in gate_sensor.ino: D7 gate contact to GND (closed = gate shut). D0 and D6 are free.",

@@ -157,8 +157,9 @@ The files are in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, a 3D model, 
 4. Cut all pins under the board as short as you can, 2 mm at most. With a meter, check that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 5. Power it from USB first, without the battery, and load the program.
 6. **Stick insulating (Kapton) tape over the steel heads of the tray's screws.** Two of them are under the board, and on the computer the nearest pins pass them by only about 0.3 mm. A pin that touches one could cause a short circuit.
-7. Lay the board on the tray on 2.5 mm thick foam tape that does not conduct. Put a cable tie through the tray's two left slots and over the narrow left end of the board. There are no screws, because the battery is right below.
-8. Unplug the USB cable, check the battery's plus and minus with a meter, and plug it in.
+7. Lay the board on the tray on 2.5 mm thick foam tape that does not conduct. There are no screws, because the battery is right below. Don't use cable ties: the tray's slots can't hold this board, and a tie over the battery would take the room it needs to swell.
+8. Stick a pad of soft foam, about 10 × 15 mm, on the flat top of the LoRa board, between its two rows of pins and clear of the sunshade's nuts. The closed hood presses on it and keeps the board down. The pad must be 1 to 1.5 mm thicker than the gap between that surface and the hood's roof. By our sizes the gap is 5.7 mm, so use a pad about 7 mm thick, but measure yours. It should touch lightly.
+9. Unplug the USB cable, check the battery's plus and minus with a meter, and plug it in.
 
 The board needs the hood that is 41.4 mm high in the 3D design (38.4 mm as printed). Earlier files have a hood 3 mm lower, which is too tight. On the computer the board fits the case without touching anything. Measure your radio boards before you order, because the height of their sockets (8.5 mm) and their thickness (1.2 mm) are our estimates.
 
@@ -184,7 +185,7 @@ First load the firmware and try everything on the table. **Finish all the solder
 
 1. Bring the contact's cable up through the bracket and the case base, before you solder it. If the contact's own cable is short, or its metal sleeve is thicker than the 6 mm hole, join a two-wire outdoor cable to it. Solder the joint and seal it with heat-shrink tube and silicone. Keep the whole cable under 2 m.
 2. Screw the base to the bracket from below, with four countersunk M2.5 × 14 mm screws. On the post bracket, their heads sit 6 mm deep, and a long side of the case faces the post.
-3. Lead the contact's cable up through the tray's opening, strap both boards to the tray, and finish all the wiring with the battery out of the case and unplugged. Put a cable tie round the contact's cable, so that it cannot be pulled out.
+3. Lead the contact's cable up through the tray's opening, strap the two radio boards to the tray with a cable tie through the two slots beside them, and finish all the wiring with the battery out of the case and unplugged. Put another cable tie round the contact's cable alone, so that it cannot be pulled out. Leave the two slots at the other end of the tray empty, because they are over the battery.
 4. Tape the battery to the base with the heat switch touching it, then screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
 5. Stick the antenna flat inside the hood, on the long wall that will be **away from the post**.
 6. Screw the sunshade to the hood through the spacers, with four countersunk M2.5 × 12 mm screws and nuts, and lead the panel's wires down through the sleeve. Bond in the panel, and seal its edge, the sleeve and the screws with silicone.
