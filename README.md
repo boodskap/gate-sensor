@@ -62,7 +62,7 @@ Aluminium, wood and masonry do not disturb the magnet. The pads are still handy 
 
 ## Parts and cost
 
-About **₹2,760** for one sensor, before delivery. Prices were seen on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,860** for one sensor, before delivery. Prices were seen on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -75,7 +75,7 @@ About **₹2,760** for one sensor, before delivery. Prices were seen on Indian s
 | 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 3 |
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 15 |
 | Resistor 1 kΩ | 2 (est.) |
-| About 275 g of ASA filament | 280 (est.) |
+| About 380 g of ASA filament, with both brackets | 380 (est.) |
 | Stainless screws: M2.5 × 10 mm pan head (4, for the hood); M2.5 × 14 mm, 4 countersunk (bracket) and 3 pan head (tray); M2.5 × 12 mm countersunk with nuts (4, for the sunshade); M4 with nuts for the contact; 5 mm screws or two steel bands for the bracket | 130 (est.) |
 | Two-wire outdoor cable, cable ties, neutral-cure silicone, foam tape, thin wire, heat-shrink tube | 120 (est.) |
 
@@ -93,7 +93,7 @@ Print in ASA, which stands the sun, with a 0.4 mm nozzle and 0.2 mm layers. By o
 | `case_base`, `tray`, `hood`, `sunshade`, `wire_sleeve` | 1 each | 4, 30% |
 | `spacer_print_4` | 4 | 4, 100% |
 | `contact_pad_print_2` | 2, or 4 to stack them | 4, 40% |
-| `post_bracket` | 1, for the side of a post or a wall | 5, 40% |
+| `post_bracket` | 1, for the side of a post or a wall | 8, 60% |
 | `flat_bracket` | 1, in place of the post bracket, for the flat top of a masonry pillar | 4, 40% |
 
 The two [`all_printed_parts`](hardware) 3MF files are ready-arranged plates with a complete set. They hold both brackets, so remove the one that you do not need. [`gate_sensor.step`](hardware/gate_sensor.step) is for changing the parts in a CAD program.
@@ -146,17 +146,17 @@ First load the firmware and try everything on the table. **Finish all the solder
 ![Inside of the case: the tray with the radio, over the battery, on the post bracket](docs/images/inside.png)
 
 1. Bring the contact's cable up through the bracket and the case base, before you solder it. If the contact's own cable is short, or its metal sleeve is thicker than the 6 mm hole, join a two-wire outdoor cable to it. Solder the joint and seal it with heat-shrink tube and silicone. Keep the whole cable under 2 m.
-2. Screw the base to the bracket from below, with four countersunk M2.5 × 14 mm screws. On the post bracket, a long side of the case faces the post.
+2. Screw the base to the bracket from below, with four countersunk M2.5 × 14 mm screws. On the post bracket, their heads sit 4 mm deep, and a long side of the case faces the post.
 3. Lead the contact's cable up through the tray's opening, strap both boards to the tray, and finish all the wiring with the battery out of the case and unplugged. Put a cable tie round the contact's cable, so that it cannot be pulled out.
 4. Tape the battery to the base with the heat switch touching it, then screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
 5. Stick the antenna flat inside the hood, on the long wall that will be **away from the post**.
 6. Screw the sunshade to the hood through the spacers, with four countersunk M2.5 × 12 mm screws and nuts, and lead the panel's wires down through the sleeve. Bond in the panel, and seal its edge, the sleeve and the screws with silicone.
-7. **Check the battery's plus and minus with a meter before you plug it in.** They must match the plus and minus of the XIAO's battery wires, because JST plugs are sold with either wire order, and the wrong one can destroy the board. If they are swapped, change the wires in the plug one at a time, so that the bare ends never touch. Then plug in the battery and close the hood with four M2.5 × 10 mm screws. Seal the cable's hole from below.
+7. **Check the battery's plus and minus with a meter before you plug it in.** They must match the plus and minus of the XIAO's battery wires, because JST plugs are sold with either wire order, and the wrong one can destroy the board. If they are swapped, change the wires in the plug one at a time, so that the bare ends never touch. Then plug in the battery and close the hood with four M2.5 × 10 mm screws. Do this before the bracket goes on the post: a thin screwdriver reaches the two back screws through the two holes in the post bracket's plate. Seal the cable's hole from below.
 
 ## Fitting it to the gate
 
 1. **Choose the post where the gate shuts,** not the hinge side. The case and the wired contact go on the post, and the magnet on the gate, so that no cable has to move.
-2. **Fix the bracket** near the top, where the panel gets sun for some hours a day and people do not knock against it. Use four 5 mm screws, or two steel bands up to 13 mm wide around the post. The channel in its back is for round pipes from 48 mm. On a masonry pillar with a flat top, use the flat bracket.
+2. **Fix the bracket** near the top, where the panel gets sun for some hours a day and people do not knock against it. Use four 5 mm screws, or two steel bands up to 13 mm wide around the post, one through the upper slots and one through the lower. Use both bands, never one. The channel in its back is for round pipes from 48 mm. On a masonry pillar with a flat top, use the flat bracket.
 3. **Fix the two pads** level with each other, with the gate shut: the switch on the post and the magnet on the gate. Turn one around, so that both slots are near the gap. Use countersunk 5 mm screws at their ends, or bands or cable ties round a bar. Paint the holes that you drill in steel, against rust.
 4. **Fix each half of the contact** to its pad with M4 screws through the slots. The nuts slide in the channel behind and cannot turn, so slip them in before you fix the pad.
 5. **Set the gap.** With the gate shut, the two halves should be apart by no more than half of what the seller states. For a contact sold for 40 mm, that is 20 mm at most. They must never hit each other, also when the gate sags or slams.
@@ -230,7 +230,14 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
 - **Very short openings.** It looks twice a second, so an opening of less than half a second can be missed. A gate that shakes in the wind adds to `count`.
 - **No receiver, no message.** Messages need the receiver, its power and your internet. If the receiver was off, the sensor keeps trying, but it does not tell when each opening happened.
 - **Rain.** The case sheds rain but is not sealed against standing water or a pressure washer.
-- **Strength is only a calculation.** A computer check of the post bracket, held by four screws, with about 10 kg pressing on the case on a day when the plastic is at 60 °C, gave an estimated 2.1 times the strength it needs. A poor print could break under that load. The flat bracket was checked separately with the same load, fixed to a flat wall, with an estimate of 2.3. The bands and the screws were not checked. Do not put it where it could fall on somebody.
+- **Strength is only a calculation.** The post bracket was tested on a computer as an ASA print with 8 walls and 60% infill, at 60 °C, with a push of 100 N (about 10 kg) on the case. The goal was twice the strength it needs:
+
+  | Post bracket | Pushed down | Pulled away from the post | Pushed sideways |
+  |---|---|---|---|
+  | On four screws | 6.6 | 2.0 | 2.8 |
+  | On two bands round a pipe | 5.5 | 2.0 | 2.4 |
+
+  A poor print could break at a bit over half of that pull. Its own weight for 10 years came out far above the goal. The flat bracket reached 2.1 to 2.6 on two screws in a flat surface, and must not hang on bands alone. The bands, the screws and what they are fixed to were not checked. Do not put it where it could fall on somebody.
 - **Lightning.** A long cable or a tall metal post near a storm can destroy the electronics.
 - **Magnets** from a gate contact are strong. Keep loose ones away from children and pacemakers.
 - **Privacy.** A gate's times say when people are at home. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them. Tell the people who live with it.

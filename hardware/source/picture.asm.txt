@@ -30,22 +30,22 @@ assembly "Gate sensor for the pictures" {
   joint magnet_on = fixed(pad[1].seat, magnet_half.foot, same_way: true)
 
   // The post bracket on the front of the post, near its top
-  frame post_front = place(origin: [0, -40 mm, 590 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame post_front = place(origin: [0, -40 mm, 575 mm], z: [0, -1, 0], x: [1, 0, 0])
   joint on_post = fixed(post_front, post_bracket.post_face)
-  frame pad_a = place(origin: [23 mm, -40 mm, 385 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame pad_a = place(origin: [23 mm, -40 mm, 370 mm], z: [0, -1, 0], x: [0, 0, 1])
   joint pad_a_at = fixed(pad_a, pad[0].foot, same_way: true)
-  frame pad_b = place(origin: [57 mm + gate_gap, -40 mm, 385 mm], z: [0, -1, 0], x: [0, 0, -1])
+  frame pad_b = place(origin: [57 mm + gate_gap, -40 mm, 370 mm], z: [0, -1, 0], x: [0, 0, -1])
   joint pad_b_at = fixed(pad_b, pad[1].foot, same_way: true)
-  // The case stands at x = 0, y = -104 mm, with its foot 590 mm up
-  frame battery_at = place(origin: [0, -104 mm, 599.75 mm], z: [0, 0, 1])
-  frame switch_at = place(origin: [21.9 mm, -104 mm, 599.75 mm], z: [0, 0, 1])
-  frame radio_at = place(origin: [21.5 mm, -104 mm, 607.35 mm], z: [0, 0, 1])
-  frame cable_at = place(origin: [0, -104 mm, 590 mm], z: [0, 0, 1])
+  // The case stands at x = 0, y = -104 mm, with its foot 575 mm up
+  frame battery_at = place(origin: [0, -104 mm, 584.75 mm], z: [0, 0, 1])
+  frame switch_at = place(origin: [21.9 mm, -104 mm, 584.75 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [21.5 mm, -104 mm, 592.35 mm], z: [0, 0, 1])
+  frame cable_at = place(origin: [0, -104 mm, 575 mm], z: [0, 0, 1])
   joint battery_in = fixed(battery_at, battery.foot)
   joint switch_in = fixed(switch_at, heat_switch.foot)
   joint radio_in = fixed(radio_at, radio.foot)
   joint cable_in = fixed(cable_at, cable.home, same_way: true)
   // The other choice, for the flat top of a masonry pillar, stands beside
-  frame beside = place(origin: [120 mm, -104 mm, 590 mm], z: [0, 0, 1])
+  frame beside = place(origin: [120 mm, -104 mm, 575 mm], z: [0, 0, 1])
   joint flat_at = fixed(beside, flat_bracket.seat, same_way: true)
 }

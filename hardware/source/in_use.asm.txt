@@ -28,7 +28,7 @@ assembly "On a gate" {
   joint magnet_on = fixed(pad[1].seat, magnet_half.foot, same_way: true)
 
   // The post bracket on the front of the post, near its top
-  frame post_front = place(origin: [0, -40 mm, 590 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame post_front = place(origin: [0, -40 mm, 575 mm], z: [0, -1, 0], x: [1, 0, 0])
   joint on_post = fixed(post_front, post_bracket.post_face)
   // The leaf turns about its far end
   frame hinge = place(origin: [40 mm + gate_gap + 420 mm * (1 - cos(open)), -20 mm + 420 mm * sin(0 deg - open), 20 mm], z: [0, 0, 1], x: [cos(open), sin(open), 0])
