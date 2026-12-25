@@ -31,7 +31,15 @@ flowchart LR
 
 ## Contents
 
-[Metal gates](#metal-gates) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Putting it together](#putting-it-together) · [Fitting it to the gate](#fitting-it-to-the-gate) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery) · [Limits](#limits) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Metal gates](#metal-gates) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Putting it together](#putting-it-together) · [Fitting it to the gate](#fitting-it-to-the-gate) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery) · [Limits](#limits) · [To make this a product](#to-make-this-a-product)
+
+## How it fits together
+
+![Cutaway of the gate sensor on a steel gate post: the open case on its bracket, with the wired contact below it on the post and the magnet beside it on the gate](docs/images/cutaway.png)
+
+![Exploded view of the gate sensor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The contact is drawn close to the case, and may also go lower down. The antenna is not shown: it sits in the front wall, which is cut away here.
 
 ## Metal gates
 

@@ -1,0 +1,10 @@
+partdown 3
+part "Contact cable" {
+  bought
+  designation "Two-wire cable, for the picture only"
+  mass 20 g
+  color "#2b3339"
+  // Runs down from the case, along the post, and up into the contact from below
+  body = tube(along: [[0, 0, 0], [0, 0, -100 mm], [0, 44 mm, -135 mm], [0, 44 mm, -275 mm], [29 mm, 44 mm, -275 mm], [29 mm, 44 mm, -251 mm]], d: 5 mm, bend: 10 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

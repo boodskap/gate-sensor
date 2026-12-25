@@ -1,0 +1,51 @@
+partdown 3
+// For the README pictures only: every part, with the contact moved up near the case
+assembly "Gate sensor for the pictures" {
+  use base = part("base.part")
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use panel = part("panel.part")
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use cable = part("example_cable.part")
+  use flat_bracket = part("bracket.part")
+  use post_bracket = part("post_bracket.part")
+  use pad = part("contact_pad.part", copies: 2)
+  use switch_half = part("gate_contact.part")
+  use magnet_half = part("gate_contact.part")
+
+  param gate_gap = 14 mm in 5..40 mm "Gap between post and gate"
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+  joint bracket_on = fixed(base.home, post_bracket.seat, same_way: true)
+  joint switch_on = fixed(pad[0].seat, switch_half.foot, same_way: true)
+  joint magnet_on = fixed(pad[1].seat, magnet_half.foot, same_way: true)
+
+  // The post bracket on the front of the post, near its top
+  frame post_front = place(origin: [0, -40 mm, 590 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint on_post = fixed(post_front, post_bracket.post_face)
+  frame pad_a = place(origin: [23 mm, -40 mm, 385 mm], z: [0, -1, 0], x: [0, 0, 1])
+  joint pad_a_at = fixed(pad_a, pad[0].foot, same_way: true)
+  frame pad_b = place(origin: [57 mm + gate_gap, -40 mm, 385 mm], z: [0, -1, 0], x: [0, 0, -1])
+  joint pad_b_at = fixed(pad_b, pad[1].foot, same_way: true)
+  // The case stands at x = 0, y = -104 mm, with its foot 590 mm up
+  frame battery_at = place(origin: [0, -104 mm, 599.75 mm], z: [0, 0, 1])
+  frame switch_at = place(origin: [21.9 mm, -104 mm, 599.75 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [21.5 mm, -104 mm, 607.35 mm], z: [0, 0, 1])
+  frame cable_at = place(origin: [0, -104 mm, 590 mm], z: [0, 0, 1])
+  joint battery_in = fixed(battery_at, battery.foot)
+  joint switch_in = fixed(switch_at, heat_switch.foot)
+  joint radio_in = fixed(radio_at, radio.foot)
+  joint cable_in = fixed(cable_at, cable.home, same_way: true)
+  // The other choice, for the flat top of a masonry pillar, stands beside
+  frame beside = place(origin: [120 mm, -104 mm, 590 mm], z: [0, 0, 1])
+  joint flat_at = fixed(beside, flat_bracket.seat, same_way: true)
+}

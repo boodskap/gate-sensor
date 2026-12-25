@@ -1,0 +1,109 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "post_bracket": "blue",
+  "flat_bracket": "blue",
+  "tray": "teal",
+  "battery": "lipo",
+  "radio": "xiao_radio",
+  "panel": "solar_panel",
+  "heat_switch": "cream",
+  "switch_half": "metal",
+  "magnet_half": "metal",
+  "cable": "black",
+  "pad": "teal",
+  "spacers": "white",
+  "wire_sleeve": "white"
+ },
+ "cutaway": {
+  "hide": ["flat_bracket"],
+  "cut": ["hood", "base", "shade", "spacers", "wire_sleeve", "tray", "post_bracket", "panel"],
+  "plane": {
+   "axis": "y",
+   "at": -104,
+   "remove": "-"
+  },
+  "view": [-0.25, -1, 0.22],
+  "scene": [
+   {
+    "name": "post",
+    "box": [80, 80, 345],
+    "at": [0, 0, 447.5],
+    "look": "dark",
+    "round": 3
+   },
+   {
+    "name": "cap",
+    "box": [90, 90, 8],
+    "at": [0, 0, 624],
+    "look": "dark",
+    "round": 2
+   },
+   {
+    "name": "gate",
+    "box": [40, 40, 290],
+    "at": [74, -20, 420],
+    "look": "grey",
+    "round": 3
+   },
+   {
+    "name": "rail",
+    "box": [90, 40, 40],
+    "at": [139, -20, 545],
+    "look": "grey",
+    "round": 3
+   }
+  ],
+  "labels": {
+   "panel": ["Solar panel", "charges the battery"],
+   "hood": ["Printed hood", "sheds rain"],
+   "radio": ["XIAO + LoRa radio", "sends open and shut"],
+   "battery": ["LiPo battery", "under the tray"],
+   "post_bracket": ["Post bracket", "holds the case off the steel"],
+   "post": ["Steel post", "on the side that shuts", "l"],
+   "cable": ["Contact cable", "in a loop, so rain drips off", "l"],
+   "switch_half": ["Wired contact", "feels the magnet", "l"],
+   "magnet_half": ["Magnet", "moves with the gate", "r"],
+   "pad": ["Two pads", "10 mm off the steel", "r"],
+   "gate": ["Gate", "steel tube", "r"]
+  }
+ },
+ "exploded": {
+  "hide": ["cable"],
+  "rows": [
+   "panel",
+   "shade",
+   ["spacers", "wire_sleeve"],
+   "hood",
+   "radio",
+   "tray",
+   ["battery", "heat_switch"],
+   "base",
+   ["post_bracket", "flat_bracket"],
+   ["switch_half", "magnet_half", "pad"]
+  ],
+  "shift": {
+   "pad": [-32, 0, 0],
+   "switch_half": [-45, -28, 0],
+   "magnet_half": [-32, -28, 0],
+   "flat_bracket": [16, 0, 0]
+  },
+  "labels": {
+   "panel": ["Solar panel", "5 V, 60 mA, 68 × 37 mm", "r"],
+   "shade": ["Sunshade", "printed", "r"],
+   "spacers": ["Spacers", "printed, air gap for cooling", "r"],
+   "hood": ["Hood", "printed", "r"],
+   "radio": ["XIAO nRF52840 + LoRa", "Wio-SX1262, 865 MHz", "r"],
+   "tray": ["Tray", "printed", "r"],
+   "battery": ["LiPo battery", "500 mAh, protected", "l"],
+   "heat_switch": ["Heat switch", "KSD9700, 40 °C, N/C", "r"],
+   "base": ["Base", "printed", "r"],
+   "post_bracket": ["Post bracket", "printed, for a gate post", "l"],
+   "flat_bracket": ["Flat bracket", "or this, for a flat pillar", "r"],
+   "switch_half": ["Wired contact", "shutter type, wide gap, N/C", "l"],
+   "magnet_half": ["Magnet", "sold with the contact", "r"],
+   "pad": ["Two pads", "printed, 10 mm thick", "r"]
+  }
+ }
+}
