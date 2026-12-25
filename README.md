@@ -136,7 +136,7 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
-**What it adds to the hand wiring:** a transistor that keeps a reversed battery away from the XIAO, and two small capacitors at the radio's supply.
+**What it adds to the hand wiring:** a transistor that keeps a reversed battery away from the XIAO, two small capacitors at the radio's supply, and a surge protection chip (U3, USBLC6-2SC6) right at the contact's plug. The chip is meant to take static and the spikes that distant lightning puts on the cable. It does not help against a direct or near strike.
 
 | Plug | Socket on the board | What goes there |
 |---|---|---|
@@ -276,7 +276,7 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
   | On two bands round a pipe | 8.0 | 2.3 | 3.4 |
 
   A poor print could break at about two thirds of that pull. Its own weight for 10 years came out far above the goal. The flat bracket reached 2.1 to 3.0 on two screws in a flat surface, and must not hang on bands alone. The bands, the screws and what they are fixed to were not checked. Do not put it where it could fall on somebody.
-- **Lightning.** A long cable or a tall metal post near a storm can destroy the electronics.
+- **Lightning.** A long cable or a tall metal post near a storm can destroy the electronics. The circuit board's surge chip is only for static and distant storms, and does not change this.
 - **Magnets** from a gate contact are strong. Keep loose ones away from children and pacemakers.
 - **Privacy.** A gate's times say when people are at home. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them. Tell the people who live with it.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
@@ -294,7 +294,7 @@ A snug cardboard box, 320 x 300 x 140 mm inside, with pockets cut from flat ther
 **What to improve**
 
 - Measure the range with the bracket at several distances from a steel post, and choose the distance and the antenna from that. An antenna made for outdoors, above the post, would be better still.
-- One circuit board with its own certified radio module, in place of the two bought radio boards, in a moulded case with a gasket, a vent and a cable gland, with protection against surges on the contact's cable.
+- One circuit board with its own certified radio module, in place of the two bought radio boards, in a moulded case with a gasket, a vent and a cable gland, with tested protection against surges on the contact's cable.
 - A cell for high temperatures, or lithium iron phosphate, and a charger with a temperature sensor.
 - A sensor without a cable: a contact with its own radio, or a tilt or magnetic field sensor on the gate itself, if the antenna can be kept clear of the metal.
 - Waking on the contact, in place of looking twice a second.

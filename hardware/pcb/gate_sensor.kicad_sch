@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "68ec6077-283f-5204-9808-bdbc1f0826c7") (paper "A3")
-(title_block (title "Gate sensor board") (date "2026-12-25") (rev "0.1") (company "Boodskap, MIT licence") (comment 1 "Untested prototype"))
+(title_block (title "Gate sensor board") (date "2026-12-25") (rev "0.2") (company "Boodskap, MIT licence") (comment 1 "Untested prototype"))
 (lib_symbols (symbol "boodskap:XIAO_nRF52840"
     (exclude_from_sim no)
     (in_bom yes)
@@ -1517,6 +1517,339 @@
             (font
               (size 1.27 1.27))))))
     (embedded_fonts no))
+(symbol "Power_Protection:USBLC6-2SC6"
+    (pin_names
+      (hide yes))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0.635 5.715 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "USBLC6-2SC6"
+      (at 0.635 3.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+      (at 1.27 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+          (italic yes))
+        (justify left)
+        (hide yes)))
+    (property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+      (at 1.27 -8.255 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)
+        (hide yes)))
+    (property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "ki_keywords" "usb ethernet video"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "ki_fp_filters" "SOT?23*"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (symbol "USBLC6-2SC6_0_0"
+      (circle
+        (center -1.524 0)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center -0.508 2.032)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center -0.508 -4.572)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 0.508 2.032)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 0.508 -4.572)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 1.524 -2.54)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "USBLC6-2SC6_0_1"
+      (polyline
+        (pts
+          (xy -2.54 0)
+          (xy 2.54 0))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.54 -2.54)
+          (xy 2.54 -2.54))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.032 0.508)
+          (xy -1.016 0.508)
+          (xy -1.524 1.524)
+          (xy -2.032 0.508))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.032 -3.048)
+          (xy -1.016 -3.048))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -1.016 1.524)
+          (xy -2.032 1.524))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -1.016 -4.064)
+          (xy -2.032 -4.064)
+          (xy -1.524 -3.048)
+          (xy -1.016 -4.064))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -0.508 -1.143)
+          (xy -0.508 -0.762)
+          (xy 0.508 -0.762))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0 2.54)
+          (xy -0.508 2.032)
+          (xy 0.508 2.032)
+          (xy 0 1.524)
+          (xy 0 -4.064)
+          (xy -0.508 -4.572)
+          (xy 0.508 -4.572)
+          (xy 0 -5.08))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0.508 -1.778)
+          (xy -0.508 -1.778)
+          (xy 0 -0.762)
+          (xy 0.508 -1.778))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 1.016 1.524)
+          (xy 2.032 1.524))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 1.016 -3.048)
+          (xy 2.032 -3.048))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 2.032 0.508)
+          (xy 1.016 0.508)
+          (xy 1.524 1.524)
+          (xy 2.032 0.508))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 2.032 -4.064)
+          (xy 1.016 -4.064)
+          (xy 1.524 -3.048)
+          (xy 2.032 -4.064))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "USBLC6-2SC6_1_1"
+      (rectangle
+        (start -2.54 2.794)
+        (end 2.54 -5.334)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background)))
+      (polyline
+        (pts
+          (xy -0.508 2.032)
+          (xy -1.524 2.032)
+          (xy -1.524 -4.572)
+          (xy -0.508 -4.572))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0.508 -4.572)
+          (xy 1.524 -4.572)
+          (xy 1.524 2.032)
+          (xy 0.508 2.032))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (pin passive line
+        (at -5.08 0 0)
+        (length 2.54)
+        (name "I/O1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -5.08 -2.54 0)
+        (length 2.54)
+        (name "I/O2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "VBUS"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 0 -7.62 90)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 5.08 0 180)
+        (length 2.54)
+        (name "I/O1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 5.08 -2.54 180)
+        (length 2.54)
+        (name "I/O2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font
+              (size 1.27 1.27))))))
+    (embedded_fonts no))
 (symbol "power:PWR_FLAG"
     (power)
     (pin_numbers
@@ -1828,7 +2161,7 @@
 (label "+5V" (at 123.19 96.52 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a2c74352-fda7-518b-aacd-5b783ff1cba1"))
 (wire (pts (xy 133.35 96.52) (xy 135.89 96.52)) (stroke (width 0) (type default)) (uuid "14e48dfe-600f-5d60-820a-ffa66aa3d8ca"))
 (label "SOLAR" (at 135.89 96.52 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f9129f57-56b6-5f7b-ba9e-d6406678daa0"))
-(rectangle (start 157.48 83.82) (end 226.06 132.08) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "00e73ec5-de3b-5c29-863e-1542f6627cc4"))
+(rectangle (start 157.48 83.82) (end 243.84 134.62) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "00e73ec5-de3b-5c29-863e-1542f6627cc4"))
 (text "Gate contact, on a cable outside" (exclude_from_sim no) (at 158.98 82.82 0) (effects (font (size 1.8 1.8)) (justify left bottom)) (uuid "ad9514b3-1433-5a82-ae9f-e3727b237ab2"))
 (symbol (lib_id "Connector_Generic:Conn_01x04") (at 182.88 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1ff68217-d261-54a0-9793-68931d6e580a")
   (property "Reference" "J4" (at 182.88 102.68 0) (effects (font (size 1.27 1.27))))
@@ -1850,29 +2183,52 @@
   (property "Value" "GND" (at 170.26 114.30 90) (effects (font (size 1.27 1.27))))
   
   (instances (project "gate_sensor" (path "/68ec6077-283f-5204-9808-bdbc1f0826c7" (reference "#PWR014") (unit 1)))))
-(symbol (lib_id "Device:R") (at 190.50 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "861740f5-0d3e-5967-a785-ad4b7da789d4")
-  (property "Reference" "R2" (at 196.10 107.62 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "1k" (at 196.90 110.42 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 190.50 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 190.50 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Resistor 1k, 0805" (at 190.50 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "1k 1% 0805" (at 190.50 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (instances (project "gate_sensor" (path "/68ec6077-283f-5204-9808-bdbc1f0826c7" (reference "R2") (unit 1)))))
-(wire (pts (xy 190.50 105.41) (xy 190.50 102.87)) (stroke (width 0) (type default)) (uuid "e27836bb-1729-5c7b-9c83-11c8488a8aab"))
-(label "CONTACT" (at 190.50 102.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9e9297fe-29d1-54dc-8459-135942b8133d"))
-(wire (pts (xy 190.50 113.03) (xy 190.50 115.57)) (stroke (width 0) (type default)) (uuid "8c0c17c3-b2e6-5eff-8efe-d20b3e231dd8"))
-(label "GATE" (at 190.50 115.57 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "81d66efc-269e-589c-8135-586f687921a1"))
-(symbol (lib_id "power:PWR_FLAG") (at 20.32 152.40 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "56c88b66-593f-5b3c-a8cd-7d4cf6014d35")
-  (property "Reference" "#FLG01" (at 20.32 147.40 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Value" "PWR_FLAG" (at 20.32 157.40 0) (effects (font (size 1.27 1.27))))
-  
-  (instances (project "gate_sensor" (path "/68ec6077-283f-5204-9808-bdbc1f0826c7" (reference "#FLG01") (unit 1)))))
-(wire (pts (xy 20.32 152.40) (xy 20.32 154.94)) (stroke (width 0) (type default)) (uuid "d991b2fd-8b1b-566d-8f06-3a56476fe6e9"))
-(symbol (lib_id "power:GND") (at 20.32 154.94 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "3416499a-191f-5ea5-a917-c780a481237a")
-  (property "Reference" "#PWR015" (at 20.32 149.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Value" "GND" (at 20.32 159.14 0) (effects (font (size 1.27 1.27))))
+(symbol (lib_id "Power_Protection:USBLC6-2SC6") (at 208.28 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ebc4e40e-6899-5452-ab85-826e53af73db")
+  (property "Reference" "U3" (at 208.28 100.14 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "USBLC6-2SC6" (at 208.28 121.24 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 208.28 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 208.28 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Protection against static and surges for two wires, SOT-23-6" (at 208.28 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "USBLC6-2SC6" (at 208.28 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "gate_sensor" (path "/68ec6077-283f-5204-9808-bdbc1f0826c7" (reference "U3") (unit 1)))))
+(wire (pts (xy 203.20 109.22) (xy 200.66 109.22)) (stroke (width 0) (type default)) (uuid "bb6d891d-84e2-53eb-a6fe-2ae018da50c1"))
+(label "CONTACT" (at 200.66 109.22 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "328fd0af-38cd-54f8-8b74-88aec0933c04"))
+(wire (pts (xy 203.20 111.76) (xy 200.66 111.76)) (stroke (width 0) (type default)) (uuid "8a8cff5a-bbd8-52bf-b39a-4d0eacd71eda"))
+(label "LEAVES" (at 200.66 111.76 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f97b6d6c-a623-5fd3-8b45-1b970430bee7"))
+(no_connect (at 208.28 104.14) (uuid "23f3b8d8-3145-5d10-8a10-133aba9ae7d3"))
+(wire (pts (xy 208.28 116.84) (xy 208.28 119.38)) (stroke (width 0) (type default)) (uuid "12ce4ccd-2ee0-5acb-93e4-b2610585e22e"))
+(symbol (lib_id "power:GND") (at 208.28 119.38 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "3416499a-191f-5ea5-a917-c780a481237a")
+  (property "Reference" "#PWR015" (at 208.28 114.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 208.28 123.58 0) (effects (font (size 1.27 1.27))))
   
   (instances (project "gate_sensor" (path "/68ec6077-283f-5204-9808-bdbc1f0826c7" (reference "#PWR015") (unit 1)))))
-(text "PROTOTYPE. This board has not been made or tested. Someone qualified must review it before it is ordered.\nNo mains voltage on this board.\nPins as in gate_sensor.ino: D7 gate contact to GND (closed = gate shut). D0 and D6 are free.\nOne contact: J4 pins 1 and 4. Two leaves: first contact on pins 1 and 2, second on 3 and 4. They are then in series." (exclude_from_sim no) (at 35.32 147.40 0) (effects (font (size 1.8 1.8)) (justify left top)) (uuid "8703ef7a-f8f7-579b-8406-2a187b038507"))
+(wire (pts (xy 213.36 109.22) (xy 215.90 109.22)) (stroke (width 0) (type default)) (uuid "7ce550eb-096c-5e8c-88ab-d88fc266d434"))
+(label "CONTACT" (at 215.90 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "58e07003-816b-545b-a555-a69dbb997cad"))
+(wire (pts (xy 213.36 111.76) (xy 215.90 111.76)) (stroke (width 0) (type default)) (uuid "69ce9be4-9261-50c6-842b-087a964d8179"))
+(label "LEAVES" (at 215.90 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a9692ba1-00cd-5b09-ba56-d826f67a9dcd"))
+(symbol (lib_id "Device:R") (at 233.68 109.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "861740f5-0d3e-5967-a785-ad4b7da789d4")
+  (property "Reference" "R2" (at 239.28 107.62 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "1k" (at 240.08 110.42 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 233.68 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 233.68 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Resistor 1k, 0805" (at 233.68 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "1k 1% 0805" (at 233.68 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "gate_sensor" (path "/68ec6077-283f-5204-9808-bdbc1f0826c7" (reference "R2") (unit 1)))))
+(wire (pts (xy 233.68 105.41) (xy 233.68 102.87)) (stroke (width 0) (type default)) (uuid "d62cd236-3dc4-542d-b09b-7cdef055f227"))
+(label "CONTACT" (at 233.68 102.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b5f97172-5544-5782-a96d-135ea4a000bd"))
+(wire (pts (xy 233.68 113.03) (xy 233.68 115.57)) (stroke (width 0) (type default)) (uuid "50d109d4-90b6-53b6-8741-a6f63216fe48"))
+(label "GATE" (at 233.68 115.57 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4bdbed57-683a-560d-97b2-0585dde32a68"))
+(symbol (lib_id "power:PWR_FLAG") (at 20.32 154.94 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "56c88b66-593f-5b3c-a8cd-7d4cf6014d35")
+  (property "Reference" "#FLG01" (at 20.32 149.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "PWR_FLAG" (at 20.32 159.94 0) (effects (font (size 1.27 1.27))))
+  
+  (instances (project "gate_sensor" (path "/68ec6077-283f-5204-9808-bdbc1f0826c7" (reference "#FLG01") (unit 1)))))
+(wire (pts (xy 20.32 154.94) (xy 20.32 157.48)) (stroke (width 0) (type default)) (uuid "29e59108-00dc-589a-a664-1ed6203709b4"))
+(symbol (lib_id "power:GND") (at 20.32 157.48 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "849ab7a6-9fc2-5337-9126-ea601fbf5078")
+  (property "Reference" "#PWR016" (at 20.32 152.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 20.32 161.68 0) (effects (font (size 1.27 1.27))))
+  
+  (instances (project "gate_sensor" (path "/68ec6077-283f-5204-9808-bdbc1f0826c7" (reference "#PWR016") (unit 1)))))
+(text "PROTOTYPE. This board has not been made or tested. Someone qualified must review it before it is ordered.\nNo mains voltage on this board.\nPins as in gate_sensor.ino: D7 gate contact to GND (closed = gate shut). D0 and D6 are free.\nOne contact: J4 pins 1 and 4. Two leaves: first contact on pins 1 and 2, second on 3 and 4. They are then in series." (exclude_from_sim no) (at 35.32 149.94 0) (effects (font (size 1.8 1.8)) (justify left top)) (uuid "8703ef7a-f8f7-579b-8406-2a187b038507"))
 (sheet_instances (path "/" (page "1")))
 (embedded_fonts no))

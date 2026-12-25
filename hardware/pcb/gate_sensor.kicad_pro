@@ -324,19 +324,19 @@
       },
       {
         "netclass": "Power",
-        "pattern": "/BAT_IN"
-      },
-      {
-        "netclass": "Power",
         "pattern": "BAT_IN"
       },
       {
         "netclass": "Power",
-        "pattern": "/PANEL+"
+        "pattern": "/BAT_IN"
       },
       {
         "netclass": "Power",
         "pattern": "PANEL+"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/PANEL+"
       },
       {
         "netclass": "Power",
