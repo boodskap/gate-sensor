@@ -1,0 +1,15 @@
+partdown 3
+part "Example gate post" {
+  bought
+  designation "An example, for the picture only"
+  mass 4 kg
+  color "#4a5560"
+  // rough: a square steel post with a cap
+  param w = 80 mm in 40..200 mm "Width"
+  param h = 620 mm in 300..2000 mm "Height"
+  sketch plan on xy { outline = rect(w, w, corner: 5 mm) }
+  body = extrude(plan, h)
+  sketch cap_plan on body.top { cap = rect(w + 10 mm, w + 10 mm, corner: 5 mm) }
+  cap = extrude(cap_plan, 8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

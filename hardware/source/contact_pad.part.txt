@@ -1,0 +1,39 @@
+partdown 3
+part "Contact pad" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  // Print two: one goes under the switch and one, turned around, under the magnet
+  // why: steel right behind a magnet or its switch swallows much of the field. This keeps them off it.
+  param thick = 10 mm in 6..30 mm "How far it lifts the contact off the steel"
+  param length = 140 mm in 130..200 mm "Length"
+  param width = 34 mm in 28..60 mm "Width"
+  param slot_y = -6 mm in -12..0 mm "Screw slots, off the middle"
+
+  sketch plan on xy { outline = rect(length, width, corner: 5 mm) }
+  body = extrude(plan, thick)
+  soft = chamfer(edges(body.top, body.sides), 1 mm)
+  // Slots for the contact's own M4 screws, whatever their distance
+  sketch slot_plan on body.top {
+    a = slot(from: [7 mm, slot_y], to: [40 mm, slot_y], width: 4.5 mm)
+    b = slot(from: [-7 mm, slot_y], to: [-40 mm, slot_y], width: 4.5 mm)
+  }
+  slots = cut(slot_plan)
+  // Channel behind the slots: an M4 nut slides in it and cannot turn
+  sketch nut_plan on body.bottom {
+    a = rect(41 mm, 7.4 mm, center: [23.5 mm, -slot_y])
+    b = rect(41 mm, 7.4 mm, center: [-23.5 mm, -slot_y])
+  }
+  nut_channels = cut(nut_plan, depth: 5 mm)
+  // Screws into the gate, beyond the contact
+  end_screws = hole(body.top, at: [[-61 mm, 0], [61 mm, 0]], d: 5 mm, countersink_d: 9.6 mm)
+  // Slots for bands or cable ties around a gate's bar
+  sketch band_plan on body.top { bands = repeat(rect(10 mm, 3.5 mm, corner: 1 mm), at: [[-50.5 mm, 12.5 mm], [50.5 mm, 12.5 mm], [-50.5 mm, -12.5 mm], [50.5 mm, -12.5 mm]]) }
+  bands = cut(band_plan)
+
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame seat = place(origin: [0, slot_y, thick], z: [0, 0, 1])
+  frame print_bed = place(body.top, at: [0, 6 mm])
+}

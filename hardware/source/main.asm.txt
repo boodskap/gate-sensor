@@ -1,0 +1,44 @@
+partdown 3
+assembly "Solar gate sensor" {
+  use base = part("base.part")
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use panel = part("panel.part")
+  use post_bracket = part("post_bracket.part")
+  use pad = part("contact_pad.part", copies: 2)
+  use switch_half = part("gate_contact.part")
+  use magnet_half = part("gate_contact.part")
+
+  use flat_bracket = part("bracket.part")
+
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+  joint bracket_on = fixed(base.home, post_bracket.seat, same_way: true)
+  joint switch_on = fixed(pad[0].seat, switch_half.foot, same_way: true)
+  joint magnet_on = fixed(pad[1].seat, magnet_half.foot, same_way: true)
+  frame battery_at = place(origin: [0, 0, 9.75 mm], z: [0, 0, 1])
+  frame switch_at = place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1])
+  joint battery_in = fixed(battery_at, battery.foot)
+  joint switch_in = fixed(switch_at, heat_switch.foot)
+  joint radio_in = fixed(radio_at, radio.foot)
+
+  // The two contact halves lie in front, each on its pad, as they face each other on a shut gate
+  frame pad_a = place(origin: [0, -70 mm, -98 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_b = place(origin: [0, -122 mm, -98 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  joint pad_a_at = fixed(pad_a, pad[0].foot, same_way: true)
+  joint pad_b_at = fixed(pad_b, pad[1].foot, same_way: true)
+  // The other choice, for the flat top of a masonry pillar, stands beside
+  frame beside = place(origin: [130 mm, 0, -93 mm], z: [0, 0, 1])
+  joint flat_at = fixed(beside, flat_bracket.seat, same_way: true)
+}

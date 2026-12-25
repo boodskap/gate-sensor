@@ -1,0 +1,16 @@
+partdown 3
+part "Gate contact half" {
+  bought
+  designation "Shutter contact with magnet, wired, metal body, normally closed"
+  mass 60 g
+  color "#aeb4ba"
+  // rough: outline only. Sellers do not state the size, so measure yours
+  param x = 90 mm in 25..115 mm "Length"
+  param y = 20 mm in 8..50 mm "Width"
+  param z = 15 mm in 6..30 mm "Height"
+  sketch plan on xy { outline = rect(x, y, corner: 3 mm) }
+  body = extrude(plan, z)
+  soft = chamfer(edges(body.top, body.sides), 1.5 mm)
+  screws = hole(body.top, at: [[-x / 2 + 9 mm, 0], [x / 2 - 9 mm, 0]], d: 4.5 mm, countersink_d: 8.5 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

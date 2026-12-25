@@ -1,0 +1,39 @@
+partdown 3
+// For the picture only: the parts on an example steel post and gate
+assembly "On a gate" {
+  use post = part("example_post.part")
+  use leaf = part("example_gate.part")
+  use base = part("base.part")
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use panel = part("panel.part")
+  use post_bracket = part("post_bracket.part")
+  use pad = part("contact_pad.part", copies: 2)
+  use switch_half = part("gate_contact.part")
+  use magnet_half = part("gate_contact.part")
+
+  param open = 0 deg in 0..90 deg "Open the gate"
+  param gate_gap = 14 mm in 5..40 mm "Gap between post and gate"
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+  joint bracket_on = fixed(base.home, post_bracket.seat, same_way: true)
+  joint switch_on = fixed(pad[0].seat, switch_half.foot, same_way: true)
+  joint magnet_on = fixed(pad[1].seat, magnet_half.foot, same_way: true)
+
+  // The post bracket on the front of the post, near its top
+  frame post_front = place(origin: [0, -40 mm, 590 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint on_post = fixed(post_front, post_bracket.post_face)
+  // The leaf turns about its far end
+  frame hinge = place(origin: [40 mm + gate_gap + 420 mm * (1 - cos(open)), -20 mm + 420 mm * sin(0 deg - open), 20 mm], z: [0, 0, 1], x: [cos(open), sin(open), 0])
+  joint leaf_on = fixed(hinge, leaf.home, same_way: true)
+  frame pad_a = place(origin: [23 mm, -40 mm, 300 mm], z: [0, -1, 0], x: [0, 0, 1])
+  joint pad_a_at = fixed(pad_a, pad[0].foot, same_way: true)
+  joint pad_b_at = fixed(leaf.magnet_place, pad[1].foot, same_way: true)
+}

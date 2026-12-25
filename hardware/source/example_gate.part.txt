@@ -1,0 +1,16 @@
+partdown 3
+part "Example gate leaf" {
+  bought
+  designation "An example, for the picture only"
+  mass 12 kg
+  color "#6d7c88"
+  // rough: the free end of a gate leaf made of steel tube
+  param w = 420 mm in 200..2000 mm "Width"
+  param h = 560 mm in 300..2000 mm "Height"
+  sketch front on xz(-20 mm) { frame_tube = rect(w, h, center: [w / 2, h / 2], corner: 3 mm) - rect(w - 80 mm, h - 80 mm, center: [w / 2, h / 2]) }
+  frame_tube = extrude(front, 40 mm)
+  sketch bars on xz(-8 mm) { bars = repeat(rect(16 mm, h - 78 mm), at: row(from: [92 mm, h / 2], to: [w - 92 mm, h / 2], count: 4)) }
+  upright_bars = extrude(bars, 16 mm)
+  frame magnet_place = place(origin: [17 mm, -20 mm, 280 mm], z: [0, -1, 0], x: [0, 0, -1])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

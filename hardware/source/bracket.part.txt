@@ -1,0 +1,31 @@
+partdown 3
+part "Wall and pipe bracket" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  let thick = 5 mm
+
+  // Plate under the base, with an ear at each end
+  sketch plan on xy { outline = rect(base.length + 30 mm, base.width, corner: 8 mm) }
+  plate = extrude(plan, thick)
+  // Standard mount: screws come up through the plate into the base
+  mount = hole(plate.bottom, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm, countersink_d: 5.4 mm)
+  // Wall screws in the ears
+  wall_holes = hole(plate.top, at: [[-44.5 mm, 0], [44.5 mm, 0]], d: 4.5 mm)
+  // Slots for cable ties or hose clamps up to 9 mm wide, to strap to a pipe
+  sketch strap_plan on plate.top {
+    a = rect(10 mm, 3.5 mm, center: [-44.5 mm, 14 mm], corner: 1 mm)
+    b = rect(10 mm, 3.5 mm, center: [-44.5 mm, -14 mm], corner: 1 mm)
+    c = rect(10 mm, 3.5 mm, center: [44.5 mm, 14 mm], corner: 1 mm)
+    d = rect(10 mm, 3.5 mm, center: [44.5 mm, -14 mm], corner: 1 mm)
+  }
+  straps = cut(strap_plan)
+  // Notch that lets a cable run from the base to the edge
+  cable_hole = hole(plate.top, at: [0, 0], d: 10 mm)
+  sketch groove_plan on plate.bottom { run = rect(10 mm, base.width / 2 + 5 mm, center: [0, -base.width / 4 - 2.5 mm]) }
+  groove = cut(groove_plan, depth: 5 mm)
+  frame seat = place(plate.top, at: [0, 0])
+  frame print_bed = place(plate.top, at: [0, 15 mm])
+}
