@@ -1,5 +1,39 @@
 {
  "case": "../gate_sensor.step",
  "z": 19.85,
- "ignore": ["Controller and LoRa radio", "Post bracket", "Wall and pipe bracket", "Contact pad", "Gate contact half"]
+ "ignore": [
+  "Controller and LoRa radio",
+  "Post bracket",
+  "Wall and pipe bracket",
+  "Contact pad",
+  "Gate contact half"
+ ],
+ "add": [
+  {
+   "name": "Tray screw head",
+   "box": [
+    5,
+    5,
+    2.1
+   ],
+   "at": [
+    31,
+    15.5,
+    17.35
+   ]
+  },
+  {
+   "name": "Tray screw head",
+   "box": [
+    5,
+    5,
+    2.1
+   ],
+   "at": [
+    31,
+    -15.5,
+    17.35
+   ]
+  }
+ ]
 }

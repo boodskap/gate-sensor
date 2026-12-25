@@ -154,10 +154,11 @@ The files are in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, a 3D model, 
 1. Solder the small parts, or have the board maker do it. Then solder the four sockets.
 2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, plus to plus. Check that they touch nothing else, and solder the 14 pins and the two wires.
 3. Solder two rows of 7 pins for the LoRa board, and plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
-4. Cut all pins under the board to 2 mm or less. With a meter, check that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+4. Cut all pins under the board as short as you can, 2 mm at most. With a meter, check that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 5. Power it from USB first, without the battery, and load the program.
-6. Lay the board on the tray on 2.5 mm thick foam tape that does not conduct. Put a cable tie through the tray's two left slots and over the narrow left end of the board. There are no screws, because the battery is right below.
-7. Unplug the USB cable, check the battery's plus and minus with a meter, and plug it in.
+6. **Stick insulating (Kapton) tape over the steel heads of the tray's screws.** Two of them are under the board, and on the computer the nearest pins pass them by only about 0.3 mm. A pin that touches one could cause a short circuit.
+7. Lay the board on the tray on 2.5 mm thick foam tape that does not conduct. Put a cable tie through the tray's two left slots and over the narrow left end of the board. There are no screws, because the battery is right below.
+8. Unplug the USB cable, check the battery's plus and minus with a meter, and plug it in.
 
 The board needs the hood that is 41.4 mm high in the 3D design (38.4 mm as printed). Earlier files have a hood 3 mm lower, which is too tight. On the computer the board fits the case without touching anything. Measure your radio boards before you order, because the height of their sockets (8.5 mm) and their thickness (1.2 mm) are our estimates.
 
