@@ -3,13 +3,13 @@ part "Post bracket" {
   use base = part("base.part")
   material "ASA" (density: 1070 kg/m3)
   color "#c9c4b6"
-  made by print(walls: 8, infill: 60)
-  or made by print(walls: 8, infill: 60), material "PETG", warning "Weaker than ASA on a hot day, and not tested"
+  made by print(walls: 8, infill: 100)
+  or made by print(walls: 8, infill: 100), material "PETG", warning "Weaker than ASA on a hot day, and not tested"
 
   // why: metal close behind the antenna spoils its range. With 30 mm here, the antenna in the
   // hood's far wall is about 85 mm from the post, near a quarter of the radio's 347 mm wave.
   param gap = 30 mm in 15..50 mm "From the post plate to the case"
-  param shelf_t = 12 mm in 8..16 mm "Shelf thickness"
+  param shelf_t = 14 mm in 8..16 mm "Shelf thickness"
   param plate_t = 11 mm in 6..12 mm "Post plate thickness"
   param plate_w = 92 mm in 88..120 mm "Post plate width"
   param plate_h = 122 mm in 122..160 mm "Post plate height"
@@ -47,7 +47,7 @@ part "Post bracket" {
   // Eases the corners where the load runs from the cheeks into the plate
   cheek_roots = fillet(edges(plate.end + shelf.bottom, cheek.sides + cheek.start + cheek.end + other_cheek, concave), 3 mm)
   // Four screws of 5 mm, for a wall or a flat steel post
-  screws = hole(plate.end, at: [[-17 mm, plate_y, -22 mm], [17 mm, plate_y, -22 mm], [-17 mm, plate_y, -99 mm], [17 mm, plate_y, -99 mm]], d: 5.5 mm)
+  screws = hole(plate.end, at: [[-17 mm, plate_y, -26 mm], [17 mm, plate_y, -26 mm], [-17 mm, plate_y, -99 mm], [17 mm, plate_y, -99 mm]], d: 5.5 mm)
   // Or two steel bands up to 13 mm wide around the post, one above the shelf and one below the cheeks
   sketch band_plan on xz(-plate_y) { bands = repeat(rect(3.5 mm, 14 mm, corner: 1 mm), at: [[-40.5 mm, 26 mm], [40.5 mm, 26 mm], [-40.5 mm, -100 mm], [40.5 mm, -100 mm]]) }
   bands = cut(band_plan)

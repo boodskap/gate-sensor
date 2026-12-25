@@ -31,7 +31,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Metal gates](#metal-gates) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Putting it together](#putting-it-together) · [Fitting it to the gate](#fitting-it-to-the-gate) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery) · [Limits](#limits) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Metal gates](#metal-gates) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Putting it together](#putting-it-together) · [Fitting it to the gate](#fitting-it-to-the-gate) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery) · [Limits](#limits) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -62,7 +62,7 @@ Aluminium, wood and masonry do not disturb the magnet. The pads are still handy 
 
 ## Parts and cost
 
-About **₹2,860** for one sensor, before delivery. Prices were seen on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,940** for one hand-wired sensor, before delivery. Prices were seen on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -75,7 +75,7 @@ About **₹2,860** for one sensor, before delivery. Prices were seen on Indian s
 | 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 3 |
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 15 |
 | Resistor 1 kΩ | 2 (est.) |
-| About 380 g of ASA filament, with both brackets | 380 (est.) |
+| About 460 g of ASA filament, with both brackets | 460 (est.) |
 | Stainless screws: M2.5 × 10 mm pan head (4, for the hood); M2.5 × 14 mm, 4 countersunk (bracket) and 3 pan head (tray); M2.5 × 12 mm countersunk with nuts (4, for the sunshade); M4 with nuts for the contact; 5 mm screws or two steel bands for the bracket | 130 (est.) |
 | Two-wire outdoor cable, cable ties, neutral-cure silicone, foam tape, thin wire, heat-shrink tube | 120 (est.) |
 
@@ -93,8 +93,8 @@ Print in ASA, which stands the sun, with a 0.4 mm nozzle and 0.2 mm layers. By o
 | `case_base`, `tray`, `hood`, `sunshade`, `wire_sleeve` | 1 each | 4, 30% |
 | `spacer_print_4` | 4 | 4, 100% |
 | `contact_pad_print_2` | 2, or 4 to stack them | 4, 40% |
-| `post_bracket` | 1, for the side of a post or a wall | 8, 60% |
-| `flat_bracket` | 1, in place of the post bracket, for the flat top of a masonry pillar | 4, 40% |
+| `post_bracket` | 1, for the side of a post or a wall | 8, 100% |
+| `flat_bracket` | 1, in place of the post bracket, for the flat top of a masonry pillar | 6, 50% |
 
 The two [`all_printed_parts`](hardware) 3MF files are ready-arranged plates with a complete set. They hold both brackets, so remove the one that you do not need. [`gate_sensor.step`](hardware/gate_sensor.step) is for changing the parts in a CAD program.
 
@@ -125,6 +125,42 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 **For a gate with two leaves that open separately,** use two contacts in series, one for each leaf. The gate reads as open when either leaf is.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. You can still build the sensor by hand instead.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**What it adds to the hand wiring:** a transistor that keeps a reversed battery away from the XIAO, and two small capacitors at the radio's supply.
+
+| Plug | Socket on the board | What goes there |
+|---|---|---|
+| BATTERY | JST PH, 2 pins | The cell. Check its plus and minus with a meter all the same |
+| SOLAR | JST XH, 2 pins | The panel |
+| HEAT SW | JST XH, 3 pins | The heat switch, on the outer two pins |
+| CONTACT | JST XH, 4 pins | One contact: pins 1 and 4. A gate with two leaves: one contact on pins 1 and 2, the other on pins 3 and 4 |
+
+The files are in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, a 3D model, and in [`fabrication`](hardware/pcb/fabrication) the files for the board maker, the parts list, the [schematic](hardware/pcb/fabrication/gate_sensor_schematic.pdf) and the [assembly drawing](hardware/pcb/fabrication/gate_sensor_assembly_drawing.pdf).
+
+**To order,** send `gate_sensor_gerbers.zip`: 2 layers, 1.6 mm thick, lead-free finish. The parts list has no shop numbers, because we could not check them. The cost of the board is not in the table above.
+
+**To put it together:**
+
+1. Solder the small parts, or have the board maker do it. Then solder the four sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, plus to plus. Check that they touch nothing else, and solder the 14 pins and the two wires.
+3. Solder two rows of 7 pins for the LoRa board, and plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Cut all pins under the board to 2 mm or less. With a meter, check that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and load the program.
+6. Lay the board on the tray on 2.5 mm thick foam tape that does not conduct. Put a cable tie through the tray's two left slots and over the narrow left end of the board. There are no screws, because the battery is right below.
+7. Unplug the USB cable, check the battery's plus and minus with a meter, and plug it in.
+
+The board needs the hood that is 41.4 mm high in the 3D design (38.4 mm as printed). Earlier files have a hood 3 mm lower, which is too tight. On the computer the board fits the case without touching anything. Measure your radio boards before you order, because the height of their sockets (8.5 mm) and their thickness (1.2 mm) are our estimates.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -146,7 +182,7 @@ First load the firmware and try everything on the table. **Finish all the solder
 ![Inside of the case: the tray with the radio, over the battery, on the post bracket](docs/images/inside.png)
 
 1. Bring the contact's cable up through the bracket and the case base, before you solder it. If the contact's own cable is short, or its metal sleeve is thicker than the 6 mm hole, join a two-wire outdoor cable to it. Solder the joint and seal it with heat-shrink tube and silicone. Keep the whole cable under 2 m.
-2. Screw the base to the bracket from below, with four countersunk M2.5 × 14 mm screws. On the post bracket, their heads sit 4 mm deep, and a long side of the case faces the post.
+2. Screw the base to the bracket from below, with four countersunk M2.5 × 14 mm screws. On the post bracket, their heads sit 6 mm deep, and a long side of the case faces the post.
 3. Lead the contact's cable up through the tray's opening, strap both boards to the tray, and finish all the wiring with the battery out of the case and unplugged. Put a cable tie round the contact's cable, so that it cannot be pulled out.
 4. Tape the battery to the base with the heat switch touching it, then screw the tray over them with three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
 5. Stick the antenna flat inside the hood, on the long wall that will be **away from the post**.
@@ -230,14 +266,14 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
 - **Very short openings.** It looks twice a second, so an opening of less than half a second can be missed. A gate that shakes in the wind adds to `count`.
 - **No receiver, no message.** Messages need the receiver, its power and your internet. If the receiver was off, the sensor keeps trying, but it does not tell when each opening happened.
 - **Rain.** The case sheds rain but is not sealed against standing water or a pressure washer.
-- **Strength is only a calculation.** The post bracket was tested on a computer as an ASA print with 8 walls and 60% infill, at 60 °C, with a push of 100 N (about 10 kg) on the case. The goal was twice the strength it needs:
+- **Strength is only a calculation.** The post bracket was tested on a computer as an solid ASA print, at 60 °C, with a push of 100 N (about 10 kg) on the case. The goal was twice the strength it needs:
 
   | Post bracket | Pushed down | Pulled away from the post | Pushed sideways |
   |---|---|---|---|
-  | On four screws | 6.6 | 2.0 | 2.8 |
-  | On two bands round a pipe | 5.5 | 2.0 | 2.4 |
+  | On four screws | 9.7 | 2.4 | 3.1 |
+  | On two bands round a pipe | 8.0 | 2.3 | 3.4 |
 
-  A poor print could break at a bit over half of that pull. Its own weight for 10 years came out far above the goal. The flat bracket reached 2.1 to 2.6 on two screws in a flat surface, and must not hang on bands alone. The bands, the screws and what they are fixed to were not checked. Do not put it where it could fall on somebody.
+  A poor print could break at about two thirds of that pull. Its own weight for 10 years came out far above the goal. The flat bracket reached 2.1 to 3.0 on two screws in a flat surface, and must not hang on bands alone. The bands, the screws and what they are fixed to were not checked. Do not put it where it could fall on somebody.
 - **Lightning.** A long cable or a tall metal post near a storm can destroy the electronics.
 - **Magnets** from a gate contact are strong. Keep loose ones away from children and pacemakers.
 - **Privacy.** A gate's times say when people are at home. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them. Tell the people who live with it.
@@ -250,7 +286,7 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
 **What to improve**
 
 - Measure the range with the bracket at several distances from a steel post, and choose the distance and the antenna from that. An antenna made for outdoors, above the post, would be better still.
-- One circuit board in a moulded case with a gasket, a vent and a cable gland, with protection against surges on the contact's cable.
+- One circuit board with its own certified radio module, in place of the two bought radio boards, in a moulded case with a gasket, a vent and a cable gland, with protection against surges on the contact's cable.
 - A cell for high temperatures, or lithium iron phosphate, and a charger with a temperature sensor.
 - A sensor without a cable: a contact with its own radio, or a tilt or magnetic field sensor on the gate itself, if the antenna can be kept clear of the metal.
 - Waking on the contact, in place of looking twice a second.
@@ -274,6 +310,7 @@ Solar charging stops while the battery is above 40 °C, which on a hot day can m
 
 | Folder | What is in it |
 |---|---|
+| [`hardware/pcb`](hardware/pcb) | The circuit board, not made or tested yet. `board.py` is the short description that the KiCad files were made from. |
 | [`firmware/gate_sensor`](firmware/gate_sensor) | The program. `contact_watch.h` watches the contact and is the same as in the door sensor. `report_pace.h` holds back a gate that rattles. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |

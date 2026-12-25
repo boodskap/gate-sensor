@@ -3,8 +3,8 @@ part "Wall and pipe bracket" {
   use base = part("base.part")
   material "ASA" (density: 1070 kg/m3)
   color "#c9c4b6"
-  made by print(walls: 4, infill: 40)
-  or made by print(walls: 4, infill: 40), material "PETG"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
   let thick = 8 mm
 
   // Plate under the base, with an ear at each end
